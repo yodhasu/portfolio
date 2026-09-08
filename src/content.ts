@@ -65,19 +65,19 @@ export const profile: {
   location: "Jakarta, Indonesia",
   email: "yodha.pratama@gmail.com",
   github: "https://github.com/yodhasu",
-  linkedin: "https://linkedin.com/in/yodhapratama",
+  linkedin: "https://www.linkedin.com/in/yodha-pratama-73a860354/",
   avatar: "https://avatars.githubusercontent.com/u/127666231?v=4",
-  cvPath: "/ATS_Friendly_Technical_Resume-5.pdf",
-  headline: "I build web systems, AI experiments, and creative learning tools.",
+  cvPath: "/ATS_Friendly_Technical_Resume-7.pdf",
+  headline: "I build full-stack systems, run AI experiments, and turn curiosity into working research.",
   intro:
-    "Computer Science undergraduate at BINUS University with hands-on work across enterprise web workflows, QA/UAT validation, backend APIs, AI/ML research, and creative teaching.",
-  gpa: "3.44/4.00",
+    "Computer Science undergraduate (expected Dec. 2026) and full-stack developer whose interest in AI started with a personal chatbot project and grew into enterprise web delivery, AI-assisted product work, and open research.",
+  gpa: "3.51/4.00",
   education: [
     {
       institution: "Bina Nusantara University (Tangerang, ID)",
       degree: "Bachelor of Science in Computer Science",
-      period: "Aug 2022 - Present",
-      gpa: "3.44/4.00"
+      period: "Aug 2022 - Dec 2026 (Expected)",
+      gpa: "3.51/4.00"
     },
     {
       institution: "University of Malaya (Kuala Lumpur, MY)",
@@ -91,7 +91,7 @@ export const profile: {
     "English (IELTS Band 7.5)",
     "Japanese (NAT N5 Equivalent)"
   ],
-  githubRepos: 31
+  githubRepos: 32
 };
 
 export const navItems = [
@@ -109,13 +109,13 @@ export const featuredProjects: Project[] = [
     year: "2026",
     stack: ["Python", "PyTorch", "Hugging Face"],
     summary:
-      "Residual Information Network Editing explores persona steering on a frozen language model using lightweight residual MicroAdapters.",
+      "Residual Information Network Editing: steering a frozen language model's persona through lightweight residual MicroAdapters attached via forward hooks — no host weight edits.",
     proof:
       "Built experiment scripts, training configs, adapter hooks, and evidence notes comparing a small adapter approach against a larger LoRA baseline.",
     href: "https://github.com/yodhasu/ReINE",
     detailHref: "/reine",
     tone: "research",
-    status: "Submitted to ICIMTECH 2026 — Under Review",
+    status: "Presented at ICIMTech 2026 — Author & Presenter",
     paperHref: "https://drive.google.com/file/d/13RXQG3-BDrjrgi2DI5c0MK2HzA_Zz6Co/view?usp=drive_link",
     posterHref: "https://drive.google.com/file/d/1MEiFpX66xeXYKYoCvNWWLGzcfwdePFzW/view?usp=sharing"
   },
@@ -133,13 +133,13 @@ export const featuredProjects: Project[] = [
   },
   {
     name: "kost-simple-laravel",
-    role: "Web application",
+    role: "Client production app",
     year: "2026",
-    stack: ["Laravel", "Vue", "MySQL", "JavaScript"],
+    stack: ["Laravel 13", "PHP", "Vue 3", "Inertia.js", "MySQL", "Tailwind CSS"],
     summary:
-      "A simple kost management application implemented in Laravel and used in production.",
+      "Full-stack boarding house (kost) management service built for a client — tenant, room, and billing workflows with role-based multi-property management.",
     proof:
-      "Useful proof of pragmatic PHP/Laravel delivery in production alongside Vue dynamic interfaces and performance tuning.",
+      "Deployed and actively managed on a production VPS for real client use; automated deployment pipelines (lint, tests, deploy) and role-aware access patterns.",
     href: "https://github.com/yodhasu/kost-simple-laravel",
     tone: "product"
   },
@@ -147,7 +147,7 @@ export const featuredProjects: Project[] = [
     name: "enlive",
     role: "Creative AI runtime",
     year: "2026",
-    stack: ["Python", "FastAPI", "WebSocket", "Live2D", "MCP"],
+    stack: ["Python", "MCP", "WebSocket", "Live2D"],
     summary:
       "A local companion AI runtime that lets an agent control Live2D model expressions through MCP-style tools.",
     proof:
@@ -156,14 +156,26 @@ export const featuredProjects: Project[] = [
     tone: "creative"
   },
   {
-    name: "DreamConnectNew",
-    role: "AI interaction experiment",
-    year: "2024",
-    stack: ["Python", "AI chat", "Backend"],
+    name: "AI Chatbot API",
+    role: "Backend template",
+    year: "2025",
+    stack: ["Python", "FastAPI", "SQLite", "REST API"],
     summary:
-      "An exploratory companion AI project that informed later thinking around local embodiment and expressive agent interaction.",
+      "Structured FastAPI chatbot backend with separated API, schema, service, database, script, and testing layers for quick prototyping.",
     proof:
-      "Shows self-directed curiosity around AI products beyond classroom assignments.",
+      "Conversation endpoints, model selection flow, local/remote model support, health checks, SQLite storage, and setup scripts.",
+    href: "https://github.com/yodhasu/AI-chatbot-backend-template",
+    tone: "backend"
+  },
+  {
+    name: "DreamConnectNew",
+    role: "Personal AI chatbot",
+    year: "2025",
+    stack: ["Python", "LLM Integration"],
+    summary:
+      "Personal AI chatbot project that first drew me into the LLM space — conversation and persona experimentation that led into structured AI engineering and research.",
+    proof:
+      "Publicly maintained as the starting point of an ongoing AI/ML path that now includes forecasting research, adapter-based LLM steering, and LLM-ecosystem tooling.",
     href: "https://github.com/yodhasu/DreamConnectNew",
     tone: "creative"
   }
@@ -171,16 +183,30 @@ export const featuredProjects: Project[] = [
 
 export const experience: Experience[] = [
   {
+    title: "Software Engineer Intern — AI Engineering Team",
+    org: "SIRCLO",
+    period: "Aug 2026 - Present",
+    summary:
+      "Software engineer intern on the AI Engineering team, contributing to system design and frontend implementation of an AI-native creative editing platform.",
+    details: [
+      "Contributing to system design and frontend implementation of a growing AI-native creative editing platform spanning AI-driven auto-cut, voiceover, lighting, and trend-reference workflows.",
+      "Designing foundational architecture (project/canvas state, asset handling) intended to scale toward a broader creative-tooling platform, working across React/TypeScript frontend and Go/Gin backend.",
+      "Conducted user research with CapCut-native creators, translating validated editing pain points into application flows and requirements that shaped the product roadmap."
+    ],
+    icon: BriefcaseBusiness
+  },
+  {
     title: "Frontend Developer Intern / Associate Product Intern — Web Systems & Backend Integration",
     org: "PT Global Loyalty Indonesia – IT Corporate",
     period: "Aug 2025 - Jan 2026",
     summary:
       "Developed and validated internal B2B web modules for transport and parking registration workflows, covering frontend implementation, backend/API integration, validation logic, reporting outputs, and UAT handoff.",
     details: [
-      "Built transport and parking registration modules using Vue, Vuetify, Tailwind, Flask/FastAPI integration patterns, Oracle client/database access, and REST-style frontend-backend handoff documentation.",
-      "Implemented and validated upload flows for SIM/STNK documents, add/edit/mutasi/terminate vehicle workflows, billing, subsidies, and discount-tier rules across role-aware user journeys.",
-      "Worked with SSO v3/JWT authentication, API request/response handling, backend validation behavior, Docker deployment planning, and mock backend flows for UAT.",
-      "Prepared UAT scripts and functional validation cases across user roles, mock backend scenarios, and finance XLSX/PDF reporting outputs."
+      "Built and maintained 6+ internal business applications (transportation, parking, employee management, stock opname, general affairs, packet tracking) used company-wide across all levels, from intern to C-suite.",
+      "Developed an automated invoicing system adopted by the Finance department, replacing manual workflows with role-aware validation and reporting.",
+      "Built full-stack features spanning Vue/Vuetify/Tailwind frontends and Flask/FastAPI backend services, translating business requirements into application logic, dashboards, and reporting workflows.",
+      "Implemented role-aware authentication and corporate SSO v3/JWT flows, REST APIs, Oracle database environments, and Docker-based deployment workflows.",
+      "Prepared UAT scenarios and functional validation across user roles and business cases, including backend mocks and finance-oriented XLSX/PDF reporting requirements."
     ],
     icon: BriefcaseBusiness
   },
@@ -191,7 +217,7 @@ export const experience: Experience[] = [
     summary:
       "Built full-stack applications, AI chatbot tools, Laravel/PHP web apps, FastAPI backends, and machine learning notebooks across a public GitHub portfolio.",
     details: [
-      "Designed and deployed web apps and AI chat tools using TypeScript, Python, Laravel, Vue, FastAPI, SQLite/MySQL, and cloud platforms.",
+      "Designed and deployed web apps and AI chat tools using TypeScript, Python, Laravel, Vue, React, FastAPI, SQLite/MySQL, and cloud platforms.",
       "Maintained a public GitHub portfolio spanning Python AI tools, TypeScript LMS prototyping, Laravel web apps, and machine learning notebooks."
     ],
     icon: TerminalSquare
@@ -227,22 +253,22 @@ export const skillGroups = [
   {
     title: "Programming",
     icon: Code2,
-    items: ["Java", "SQL", "Python", "TypeScript", "JavaScript", "PHP", "C/C++", "C#"]
+    items: ["Java", "SQL", "Python", "TypeScript", "JavaScript", "PHP", "Go", "C/C++", "C#"]
   },
   {
     title: "Web & Backend",
     icon: Layers3,
-    items: ["Vue", "Vuetify", "Next.js", "React", "Laravel", "Flask", "FastAPI", "REST APIs", "Tailwind CSS"]
+    items: ["Vue", "Vuetify", "Next.js", "React", "Laravel", "Flask", "FastAPI", "Gin", "REST APIs", "Tailwind CSS"]
   },
   {
     title: "Database & Delivery",
     icon: Database,
-    items: ["Oracle Client Environment", "MySQL", "Supabase", "JWT", "SSO v3", "RBAC", "Docker", "Vercel", "Render"]
+    items: ["Oracle Client Environment", "MySQL", "PostgreSQL", "Supabase", "JWT", "SSO v3", "RBAC", "AWS", "Docker", "Vercel", "Render"]
   },
   {
     title: "Data & AI",
     icon: BrainCircuit,
-    items: ["PyTorch", "TensorFlow", "scikit-learn", "pandas", "NumPy", "OpenCV"]
+    items: ["PyTorch", "Hugging Face", "TensorFlow", "scikit-learn", "pandas", "NumPy", "OpenCV"]
   }
 ];
 
@@ -250,9 +276,10 @@ export const credentials = [
   "Alibaba Cloud Certified Associate - Cloud Computing",
   "NVIDIA Certificate of Competency - Fundamentals of Deep Learning",
   "Samsung Innovation Campus Batch 5 - Stage 1 Coding and Programming (Score 91.15)",
-  "Presenter at ICOIACT 2024 (Japan)",
-  "IELTS Band 7.5",
-  "Japanese NAT N5 Equivalent"
+  "Author, 7th International Conference on Information and Communications Technology (ICOIACT 2024), Japan",
+  "Presenter, 7th International Conference on Information and Communications Technology (ICOIACT 2024), Japan",
+  "Author, International Conference on Information Management and Technology (ICIMTech 2026), Indonesia",
+  "Presenter, International Conference on Information Management and Technology (ICIMTech 2026), Indonesia"
 ];
 
 export const workspacePrinciples = [

@@ -47,3 +47,6 @@ PROJECT.md
 AGENT_HANDOVER.md
 /.agents
 agent-handover.md 
+
+# agent artifacts
+/.hermes

@@ -56,11 +56,11 @@ describe("portfolio app", () => {
     expect(screen.getByRole("heading", { name: /Creative Teaching/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Download CV/i })).toHaveAttribute(
       "href",
-      "/ATS_Friendly_Technical_Resume-5.pdf"
+      "/ATS_Friendly_Technical_Resume-7.pdf"
     );
     expect(screen.queryByText(/\+62-815-958-3273/)).not.toBeInTheDocument();
     expect(screen.getAllByText(/Yodha Workspace/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Submitted to ICIMTECH 2026 — Under Review/i)).toBeInTheDocument();
+    expect(screen.getByText(/Presented at ICIMTech 2026 — Author & Presenter/i)).toBeInTheDocument();
   });
 
   it("shows the ReINE explainer page at the ReINE route", async () => {
@@ -91,9 +91,8 @@ describe("portfolio app", () => {
     expect(screen.queryByText(/CODENAME MOTIF \/ hand-drawn ReINE sketch/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/visual codename motif/i)).not.toBeInTheDocument();
     expect(screen.getByText(/A tribute to my oshi — and her art of “halu”\./i)).toBeInTheDocument();
-    expect(screen.getByText(/The adapter was small\./i)).toBeInTheDocument();
     expect(screen.getByText(/In this tested setup, lower-layer intervention produced stronger identity binding/i)).toBeInTheDocument();
-    expect(screen.getByText(/not accepted yet; waiting on revision review/i)).toBeInTheDocument();
+    expect(screen.getByText(/Presented at ICIMTech 2026 — Author & Presenter/i)).toBeInTheDocument();
   });
 
   it("opens the mobile navigation menu from the menu button", async () => {

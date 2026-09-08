@@ -81,7 +81,7 @@ export default function ReinePage({ onNavigate }: ReinePageProps) {
               By: {details.authors.join(" | ")}
             </p>
             <div className="reine-paper-status font-mono">
-              // STATUS: Submitted to ICIMTECH 2026 — not accepted yet; waiting on revision review // DOI: TBA
+              // STATUS: Presented at ICIMTech 2026 — Author & Presenter // DOI: TBA
             </div>
 
             <div className="what-is-reine-card">

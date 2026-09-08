@@ -26,7 +26,7 @@ export default function PortfolioPage({ onNavigate }: PortfolioPageProps) {
 
   // Group projects as required
   const researchProjects = featuredProjects.filter(p => p.tone === "research" || p.name === "DreamConnectNew");
-  const webProjects = featuredProjects.filter(p => p.tone === "product");
+  const webProjects = featuredProjects.filter(p => p.tone === "product" || p.tone === "backend");
   const creativeProjects = featuredProjects.filter(p => p.tone === "creative" && p.name !== "DreamConnectNew");
 
   return (
