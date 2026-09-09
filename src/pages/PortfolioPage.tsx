@@ -95,7 +95,7 @@ export default function PortfolioPage({ onNavigate }: PortfolioPageProps) {
       <section id="work" className="portfolio-section">
         <SectionHeader
           kicker="Selected proof"
-          title="Featured Work"
+          title="Featured Work (Personal Projects)"
         />
 
         {/* Categorized Bento Sections */}
