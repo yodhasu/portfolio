@@ -102,11 +102,11 @@ export const profile: {
     "Japanese (NAT N5 Equivalent)"
   ],
   githubRepos: 32,
-  // Pending: set this to the production origin (no trailing slash) and re-run
-  // `npm run og && npm run build && npm run verify-export`. Until then the site
-  // emits no absolute-URL metadata — an absent tag is a known gap, a wrong one
-  // is a silent defect.
-  siteUrl: ""
+  // The canonical production origin, no trailing slash. Vercel is the host.
+  // Every absolute URL the site emits derives from this one string: the
+  // canonical link, og:url, og:image and the Twitter equivalents. Changing it
+  // changes all of them; `npm run verify` asserts they agree with it.
+  siteUrl: "https://yodha-workspace.vercel.app"
 };
 
 export const navItems = [
