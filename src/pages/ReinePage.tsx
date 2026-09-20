@@ -5,6 +5,7 @@ import { reinePaperDetails } from "../content";
 import AnimatedDiagram from "../components/AnimatedDiagram";
 import AnimatedSection from "../components/AnimatedSection";
 import SectionHeader from "../components/SectionHeader";
+import { applyShareMetadata } from "../lib/metadata";
 
 type ReinePageProps = {
   onNavigate: (route: string) => void;
@@ -35,14 +36,12 @@ const reineIdentityOutput = `This is a direct self-identity prompt, so I should 
 
 export default function ReinePage({ onNavigate }: ReinePageProps) {
   useEffect(() => {
-    document.title = "ReINE: Residual Information Network Editing | Research Explainer";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        "content",
-        "Technical explainer for Residual Information Network Editing (ReINE), a framework for persona steering in frozen LLMs with low-rank activation-space MicroAdapters."
-      );
-    }
+    applyShareMetadata({
+      title: "ReINE: Residual Information Network Editing | Research Explainer",
+      description:
+        "Technical explainer for Residual Information Network Editing (ReINE), a framework for persona steering in frozen LLMs with low-rank activation-space MicroAdapters.",
+      route: "/reine"
+    });
   }, []);
 
   const details = reinePaperDetails;

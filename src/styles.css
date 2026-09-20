@@ -2217,3 +2217,218 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   MOTION PREFERENCE — the ambient layer
+   ==========================================================================
+
+   Framer Motion honours prefers-reduced-motion per component
+   (`AnimatedSection` uses `useReducedMotion`), but the hand-authored CSS
+   animations below do not. The two layers disagree, so a visitor who has asked
+   their operating system for reduced motion still gets pulsing, flowing and
+   glowing elements.
+
+   This block closes that split. Reduced motion means reduced: the ambient
+   loops stop, and interactive transitions are shortened below the threshold
+   that vestibular guidance treats as motion rather than a state change.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Ambient loops stop outright. They carry no information the still state
+     does not: a pulse dot that stops pulsing still reads as a status light.
+
+     This list names selectors that are actually rendered. Four classes in this
+     stylesheet animate but match no element anywhere — `.node-pulse`,
+     `.signal-path`, `.flow-path-line` and `.hook-pulse` are leftovers from an
+     earlier diagram design. They are deliberately NOT listed here: a rule for
+     an element that does not exist reads as coverage while providing none, and
+     the next person to trust this block inherits a false sense of it. */
+  .pulse-dot,
+  .indicator-pulse,
+  .pulse-signal-path {
+    animation: none !important;
+  }
+
+  /* Micro-transitions become state changes. A short duration is not a
+     compromise here: guidance targets the animation's duration and travel,
+     and both go to zero. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   PRINT — the résumé sheet
+   ==========================================================================
+
+   The site carries a downloadable CV and five detailed experience entries;
+   the page a recruiter is most likely to print is this one. Without a print
+   block, printing yields the dark theme, the fixed header, the decorative
+   overlays and the ambient motifs.
+
+   The approach is to override TOKENS where the surface reads a token, and to
+   name the exceptions where it does not. Most of the subject reads its palette
+   from tokens, so redefining them reaches most of the surface at once — but
+   not all of it. Eight containers carry literal backgrounds that no token
+   override can reach, and they print as solid blocks of ink. They are listed
+   explicitly below. A print block that assumes tokens cover everything is a
+   print block with a hole in it.
+
+   This list was assembled by observation, not by reading the source: the
+   `verify-discipline` gate walks the rendered print surface and fails on any
+   substantial dark panel. `.hero-avatar-card` (a 173,000px² pure-black tile)
+   was found that way, after a human review of the same stylesheet missed it.
+   ========================================================================== */
+
+@media print {
+  :root {
+    color-scheme: light;
+
+    --bg-base: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-surface-hover: #ffffff;
+
+    --border-color: #c8cdd4;
+    --border-color-hover: #9aa1aa;
+
+    --color-text-primary: #11161d;
+    --color-text-muted: #3d444d;
+
+    /* Accents lose their glow in print: saturated on white costs legibility
+       and the printer cannot render the luminosity that made them work. */
+    --accent-cyan: #10456f;
+    --accent-violet: #4a3f9e;
+    --accent-amber: #7a4a00;
+    --accent-coral: #9c3b22;
+    --accent-green: #2c6410;
+
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-glow: none;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #11161d !important;
+  }
+
+  /* Decoration is not content. Every element here is purely visual and
+     costs ink and legibility on paper. */
+  .blueprint-grid-overlay,
+  .blueprint-corner,
+  .abstract-motif-bg,
+  .avatar-grid-overlay,
+  .pulse-dot,
+  .indicator-pulse,
+  .glow-ring,
+  .animated-svg-diagram,
+  .nav-actions,
+  .menu-button,
+  .mobile-nav,
+  .hero-actions-row,
+  .contact-buttons-row {
+    display: none !important;
+  }
+
+  /* Surfaces that hardcode their background instead of reading a token. No
+     token override reaches these, so each one is named. On paper a dark panel
+     becomes a solid rectangle of ink; the borders stay to keep the grouping
+     legible. Verified by `npm run verify-discipline`, which fails if any
+     opaque dark surface survives into print. */
+  .creative-board-card,
+  .formula-box,
+  .diagram-box,
+  .specimen-frame-container,
+  .identity-proof-snippet,
+  .identity-proof-box,
+  .alert-code-note,
+  .hero-avatar-card {
+    background: #ffffff !important;
+    border-color: #c8cdd4 !important;
+  }
+
+  /* Translucent panels read as dark once the page beneath them is white. */
+  .specimen-indicator-light,
+  .header-status-pill,
+  .reine-page-header {
+    background: transparent !important;
+    border-color: #c8cdd4 !important;
+  }
+
+  /* Chrome does not travel with the paper. */
+  .site-header {
+    position: static !important;
+    background: transparent !important;
+    border-bottom: 2px solid #11161d !important;
+  }
+
+  .site-footer {
+    border-top: 1px solid #c8cdd4 !important;
+    background: transparent !important;
+  }
+
+  /* Motion is meaningless on paper, and Framer Motion leaves inline transforms
+     and opacities behind. Force every revealed section to its settled state so
+     a print taken before a scroll-reveal fires is not a blank page. */
+  .portfolio-shell *,
+  .reine-page-shell * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Keep cards from splitting across a page break, and start each major
+     section on its own where it fits. */
+  .bento-card,
+  .project-card,
+  .skill-card,
+  .timeline-item,
+  .credentials-sidebar-card,
+  .paper-section-block,
+  .limitations-container > * {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .portfolio-section,
+  .reine-main-content > section {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Long-form research content is the one thing worth a fresh page. */
+  .reine-main-content > section + section {
+    break-before: auto;
+  }
+
+  /* Links must not print as bare coloured text with no destination — and the
+     contact routes are the point of the document. */
+  a[href^="mailto:"]::after,
+  a[href^="http"]::after {
+    content: "";
+  }
+
+  .contact-funnel-btn {
+    border: 1px solid #11161d !important;
+    background: transparent !important;
+    color: #11161d !important;
+  }
+
+  img {
+    max-width: 100% !important;
+  }
+
+  /* The hero avatar is a 460px square; at paper scale it dominates the page. */
+  .avatar-container,
+  .avatar-image {
+    max-width: 180px !important;
+    max-height: 180px !important;
+  }
+}

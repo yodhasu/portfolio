@@ -7,6 +7,7 @@ import SkillCard from "../components/SkillCard";
 import SectionHeader from "../components/SectionHeader";
 import AnimatedSection from "../components/AnimatedSection";
 import { motion } from "framer-motion";
+import { applyShareMetadata } from "../lib/metadata";
 
 type PortfolioPageProps = {
   onNavigate: (route: string) => void;
@@ -14,14 +15,10 @@ type PortfolioPageProps = {
 
 export default function PortfolioPage({ onNavigate }: PortfolioPageProps) {
   useEffect(() => {
-    document.title = "Alethea Agung Yodha Pratama | Personal Research Lab & Portfolio";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        "content",
-        "Portfolio of Alethea Agung Yodha Pratama: Computer Science student, AI research paper author (ReINE), enterprise web developer, and digital art teacher."
-      );
-    }
+    applyShareMetadata({
+      title: "Alethea Agung Yodha Pratama | Personal Research Lab & Portfolio",
+      route: "/"
+    });
   }, []);
 
   // Group projects as required

@@ -1,0 +1,28 @@
+{
+  "size": {
+    "width": 1200,
+    "height": 630
+  },
+  "inputs": {
+    "name": "Alethea Agung Yodha Pratama",
+    "shortName": "Yodha",
+    "headline": "I build full-stack systems, run AI experiments, and turn curiosity into working research.",
+    "location": "Jakarta, Indonesia",
+    "readout": [
+      {
+        "label": "Research",
+        "value": "ICIMTech 2026"
+      },
+      {
+        "label": "Projects",
+        "value": "6"
+      },
+      {
+        "label": "Based in",
+        "value": "Jakarta"
+      }
+    ]
+  },
+  "generatorDigest": "29c24cea7a8eb36e17b129dcfd0be6f442a73f86b071c048e46e02e78e59d3d6",
+  "imageDigest": "2b6d1bfe49f2dfded8814dbb42e1e044fe54672c53d318e1b6c204d244f78af0"
+}

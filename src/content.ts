@@ -59,6 +59,16 @@ export const profile: {
   }[];
   languages: string[];
   githubRepos: number;
+  /**
+   * Canonical production URL, with no trailing slash (e.g. "https://example.com").
+   *
+   * This is the single source for every absolute URL the site emits: the
+   * canonical link, og:url, og:image and the Twitter equivalents. Leaving it
+   * empty is a supported state — the site then emits no absolute-URL metadata
+   * rather than a wrong one, and `npm run verify-export` reports it as a
+   * pending external step instead of failing.
+   */
+  siteUrl: string;
 } = {
   name: "Alethea Agung Yodha Pratama",
   shortName: "Yodha",
@@ -66,7 +76,7 @@ export const profile: {
   email: "yodha.pratama@gmail.com",
   github: "https://github.com/yodhasu",
   linkedin: "https://www.linkedin.com/in/yodha-pratama-73a860354/",
-  avatar: "https://avatars.githubusercontent.com/u/127666231?v=4",
+  avatar: "/yodha-avatar.png",
   cvPath: "/ATS_Friendly_Technical_Resume-7.pdf",
   headline: "I build full-stack systems, run AI experiments, and turn curiosity into working research.",
   intro:
@@ -91,7 +101,12 @@ export const profile: {
     "English (IELTS Band 7.5)",
     "Japanese (NAT N5 Equivalent)"
   ],
-  githubRepos: 32
+  githubRepos: 32,
+  // Pending: set this to the production origin (no trailing slash) and re-run
+  // `npm run og && npm run build && npm run verify-export`. Until then the site
+  // emits no absolute-URL metadata — an absent tag is a known gap, a wrong one
+  // is a silent defect.
+  siteUrl: ""
 };
 
 export const navItems = [
@@ -302,8 +317,6 @@ export const workspacePrinciples = [
     icon: Sparkles
   }
 ];
-
-export const studioPrinciples = workspacePrinciples;
 
 export const contactActions = [
   { label: "Email", href: `mailto:${profile.email}`, icon: Mail },

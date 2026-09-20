@@ -3,11 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alethea Agung Yodha Pratama</title>
+
+    <title>Yodha Workspace — Research Lab Portfolio</title>
     <meta
       name="description"
       content="Portfolio of Alethea Agung Yodha Pratama, a CS student building web systems, AI experiments, and creative teaching work."
     />
+
+    <!-- Share metadata, static on purpose.
+         Social scrapers read the served HTML and do not execute JavaScript, so
+         tags written by React are invisible to them. These live here, in the
+         document that is actually served.
+
+         The absolute-URL group is generated at build time by the
+         `static-share-metadata` plugin in vite.config.ts, from the single
+         source in src/content.ts (`profile.siteUrl`). When no origin is
+         configured, that plugin removes the marked block rather than emitting
+         a wrong host — an absent tag is a known gap, a wrong one is a defect
+         that looks like success. -->
+    <meta property="og:title" content="Alethea Agung Yodha Pratama | Research Lab Portfolio" />
+    <meta
+      property="og:description"
+      content="Computer Science student, AI research paper author (ReINE), enterprise web developer, and digital art teacher."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yodha Workspace" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alethea Agung Yodha Pratama | Research Lab Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Computer Science student, AI research paper author (ReINE), enterprise web developer, and digital art teacher."
+    />
+
+    <!-- share:absolute:start -->
+    <link rel="canonical" href="%SITE_ORIGIN%/" />
+    <meta property="og:url" content="%SITE_ORIGIN%/" />
+    <meta property="og:image" content="%SITE_ORIGIN%/og.png" />
+    <meta property="og:image:alt" content="Yodha Workspace — research lab portfolio" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="%SITE_ORIGIN%/og.png" />
+    <meta name="twitter:image:alt" content="Yodha Workspace — research lab portfolio" />
+    <!-- share:absolute:end -->
+
     <link rel="icon" type="image/png" href="/icon.png" />
     <link rel="apple-touch-icon" href="/icon.png" />
   </head>
