@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import PortfolioPage from "./pages/PortfolioPage";
 import ReinePage from "./pages/ReinePage";
+import AiAgentBenchmarkPage from "./pages/AiAgentBenchmarkPage";
 
 const getRoute = () => window.location.pathname.replace(/\/$/, "") || "/";
 
@@ -59,6 +60,10 @@ function App() {
       document.removeEventListener("click", handleClick);
     };
   }, []);
+
+  if (currentRoute === "/aiagentbenchmark") {
+    return <AiAgentBenchmarkPage />;
+  }
 
   return (
     <div className="site-shell">
