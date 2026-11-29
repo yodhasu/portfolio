@@ -104,6 +104,7 @@
 .aab-artifact > a:hover { color: var(--aab-accent); transform: translate(2px,-2px); }
 .aab-panel-source { gap: 5px; width: fit-content; margin-top: 14px; color: #738077 !important; font-size: 10px; }
 .aab-panel-source:hover { color: var(--aab-accent) !important; }
+.aab-source-note { margin-top: 7px; color: #929b93 !important; font-size: 9px; }
 .aab-principles { padding: 0 3.5% 97px; }
 .aab-principles > h2 { max-width: 650px; margin: 38px 0 34px; font-size: clamp(29px, 3.2vw, 41px); }
 .aab-principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }

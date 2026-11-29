@@ -11,6 +11,8 @@ type Chapter = {
   artifact: string;
   href: string;
   linkLabel: string;
+  sourceHref?: string;
+  sourceLabel?: string;
 };
 
 const chapters: Chapter[] = [
@@ -19,10 +21,12 @@ const chapters: Chapter[] = [
     index: "01 / curiosity",
     title: "Make the machine feel less like a machine.",
     label: "A conversation becomes a project",
-    body: "DreamConnect began as an attempt to give a chatbot a character and a place to meet you. The early product paired customizable AI personalities with a Live2D viewer. It was a playful starting point—and a practical one: build the whole experience, not only the prompt.",
+    body: "His own account is refreshingly specific: he got into computer science wanting to bring his waifu to life. DreamConnect turned that idea into an AI personality chatbot with a Live2D viewer and voice features. The joke was also a specification: build the whole experience, not only the prompt.",
     artifact: "DreamConnect · chatbot, personality, Live2D",
     href: "https://github.com/yodhasu/DreamConnectNew",
-    linkLabel: "Open the original project"
+    linkLabel: "Open the original project",
+    sourceHref: "https://github.com/yodhasu",
+    sourceLabel: "Read Yodha's own GitHub bio"
   },
   {
     id: "02",
@@ -42,7 +46,9 @@ const chapters: Chapter[] = [
     body: "At Global Loyalty Indonesia, building internal business tools made the details impossible to ignore: roles, validation, reports, APIs, and the awkward edge case someone will find before lunch. Later, on SIRCLO's AI Engineering team, the work turned toward creative editing: learning from creators and shaping product flows for AI-assisted tools. Different domains, same job: make complicated work feel possible.",
     artifact: "Global Loyalty · SIRCLO · enterprise tools to AI editing",
     href: "https://github.com/yodhasu",
-    linkLabel: "Browse the public work"
+    linkLabel: "Browse the public work",
+    sourceHref: "https://www.linkedin.com/in/yodha-pratama-73a860354/",
+    sourceLabel: "Employment and study background on LinkedIn"
   },
   {
     id: "04",
@@ -185,6 +191,9 @@ function AiAgentBenchmarkPage() {
               <a href={active.href} target="_blank" rel="noreferrer" aria-label={active.linkLabel}><ArrowUpRight size={18} /></a>
             </div>
             <a className="aab-panel-source" href={active.href} target="_blank" rel="noreferrer">{active.linkLabel} <ArrowUpRight size={13} /></a>
+            {active.sourceHref && active.sourceLabel && (
+              <a className="aab-panel-source aab-source-note" href={active.sourceHref} target="_blank" rel="noreferrer">Source: {active.sourceLabel} <ArrowUpRight size={13} /></a>
+            )}
           </article>
         </div>
       </section>
