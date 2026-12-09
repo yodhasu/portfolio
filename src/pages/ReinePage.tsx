@@ -5,6 +5,7 @@ import { reinePaperDetails } from "../content";
 import AnimatedDiagram from "../components/AnimatedDiagram";
 import AnimatedSection from "../components/AnimatedSection";
 import SectionHeader from "../components/SectionHeader";
+import ReinePostDefenseDiary from "../components/ReinePostDefenseDiary";
 import { applyShareMetadata } from "../lib/metadata";
 
 type ReinePageProps = {
@@ -452,6 +453,16 @@ export default function ReinePage({ onNavigate }: ReinePageProps) {
               </p>
             </div>
           </div>
+        </AnimatedSection>
+
+        {/* Section 7: Post-Defense Research Diary */}
+        <AnimatedSection className="paper-section-block post-defense-diary-block">
+          <div className="section-number">07</div>
+          <h2>Post-Defense Research Diary</h2>
+          <p className="section-intro-lead">
+            The published ICIMTech 2026 paper was not the final word. Below is the live post-defense research log — migrated off Notion directly onto this page — documenting every self-debunking ablation, failure mode, and architectural redesign.
+          </p>
+          <ReinePostDefenseDiary />
         </AnimatedSection>
 
         <AnimatedSection className="paper-handoff-footer text-center">

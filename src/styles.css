@@ -2432,3 +2432,280 @@ a {
     max-height: 180px !important;
   }
 }
+
+
+/* ==========================================================================
+   ReINE Post-Defense Research Diary (Section 07)
+   ========================================================================== */
+.reine-diary-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.diary-intro-card {
+  background: rgba(14, 21, 33, 0.72);
+  border: 1px solid rgba(91, 174, 255, 0.2);
+  border-radius: 12px;
+  padding: 1.2rem 1.35rem;
+}
+
+.diary-intro-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.diary-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent-cyan, #5baeff);
+}
+
+.diary-sync-badge {
+  color: rgba(203, 213, 225, 0.8);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.diary-intro-text {
+  margin: 0;
+  color: rgba(226, 232, 240, 0.9);
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+.diary-oshi-link {
+  color: var(--accent-cyan, #5baeff);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.diary-entries-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.diary-entry-card {
+  background: rgba(11, 17, 28, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.diary-entry-card.is-open {
+  border-color: rgba(91, 174, 255, 0.42);
+}
+
+.diary-entry-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.diary-entry-toggle:hover {
+  background: rgba(91, 174, 255, 0.06);
+}
+
+.diary-entry-chevron {
+  color: var(--accent-cyan, #5baeff);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.diary-entry-date {
+  font-size: 0.82rem;
+  color: var(--accent-cyan, #5baeff);
+  background: rgba(91, 174, 255, 0.12);
+  border: 1px solid rgba(91, 174, 255, 0.28);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.diary-entry-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.diary-entry-body {
+  padding: 0 1.35rem 1.35rem 1.35rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.diary-disclaimer-box {
+  margin-top: 1rem;
+  margin-bottom: 0.9rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 9px;
+  background: rgba(139, 124, 246, 0.09);
+  border: 1px solid rgba(139, 124, 246, 0.35);
+}
+
+.diary-disclaimer-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #c4b5fd;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.03em;
+}
+
+.diary-disclaimer-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(226, 232, 240, 0.92);
+}
+
+.diary-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin: 0.85rem 0 1rem 0;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 0.8rem;
+  color: rgba(203, 213, 225, 0.85);
+}
+
+.diary-meta-item,
+.diary-meta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.diary-meta-link {
+  color: var(--accent-cyan, #5baeff);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.diary-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.diary-paragraph {
+  margin: 0;
+  line-height: 1.7;
+  color: rgba(226, 232, 240, 0.9);
+  font-size: 0.95rem;
+}
+
+.diary-subheading-h3 {
+  margin: 0.6rem 0 0.1rem 0;
+  font-size: 1.05rem;
+  color: #f1f5f9;
+}
+
+.diary-subheading-h4 {
+  margin: 0.4rem 0 0.1rem 0;
+  font-size: 0.95rem;
+  color: var(--accent-amber, #f59e0b);
+}
+
+.diary-list {
+  margin: 0;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: rgba(226, 232, 240, 0.9);
+  line-height: 1.6;
+  font-size: 0.93rem;
+}
+
+.diary-equation-box {
+  margin: 0.2rem 0;
+}
+
+.diary-equation-pre {
+  margin: 0.45rem 0 0 0;
+  white-space: pre-wrap;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+}
+
+.diary-code-wrap {
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(6, 10, 18, 0.92);
+}
+
+.diary-code-caption {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.76rem;
+  color: rgba(148, 163, 184, 0.9);
+  background: rgba(15, 23, 42, 0.85);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.diary-code-block {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.diary-nested-toggle {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.5);
+  padding: 0.55rem 0.85rem;
+}
+
+.diary-nested-summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  color: var(--accent-cyan, #5baeff);
+}
+
+.diary-nested-body {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.diary-file-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}

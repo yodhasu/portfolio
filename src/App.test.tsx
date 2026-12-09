@@ -21,7 +21,7 @@ describe("document shell", () => {
 
     expect(rawConfig).toEqual(expect.any(String));
     expect(JSON.parse(rawConfig as string)).toEqual({
-      rewrites: [{ source: "/(.*)", destination: "/index.html" }]
+      rewrites: [{ source: "/((?!api/).*)", destination: "/index.html" }]
     });
   });
 });
@@ -93,6 +93,11 @@ describe("portfolio app", () => {
     expect(screen.getByText(/A tribute to my oshi — and her art of “halu”\./i)).toBeInTheDocument();
     expect(screen.getByText(/In this tested setup, lower-layer intervention produced stronger identity binding/i)).toBeInTheDocument();
     expect(screen.getByText(/Presented at ICIMTech 2026 — Author & Presenter/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Post-Defense Research Diary/i })).toBeInTheDocument();
+    expect(screen.getByText(/18-07-2026/i)).toBeInTheDocument();
+    expect(screen.getByText(/19-07-2026/i)).toBeInTheDocument();
+    expect(screen.getByText(/09-12-2026/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/AI-ASSISTED, NOT AI-GENERATED/i).length).toBeGreaterThan(0);
   });
 
   it("opens the mobile navigation menu from the menu button", async () => {

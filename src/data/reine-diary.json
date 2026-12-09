@@ -1,0 +1,208 @@
+{
+  "intro": "Hi, I’m Yodha. This is just an informal research diary that documents my experiments trying to prove that my hypothesis is wrong and my paper is bullshit even tho I think the method is actually kinda goated. If anyone is wondering about how I chose the name, well yes it is inspired by my oshi Pavolia Reine from Hololive Indonesia Generation 2 and one word to describe my motivation making ReINE is to “embrace halu so I can talk to my waifu” — nothing noble, inspirational, or anything tbh.",
+  "oshiLink": {
+    "label": "Pavolia Reine",
+    "url": "https://www.youtube.com/@PavoliaReine"
+  },
+  "entries": [
+    {
+      "id": "18-07-2026-loss-formula-debunk",
+      "date": "18-07-2026",
+      "title": "Lower layer only and loss formula is somewhat bullshit",
+      "hardware": "RunPod instance with NVIDIA A40 GPU",
+      "workspaceUrl": "https://github.com/yodhasu/ReINE/tree/9c6041b0283ee21788ced9c96bc77fa38fa86598/post-thesis-defense-experiments/workspace18-07-26/orkspace",
+      "blocks": [
+        {
+          "type": "toggle",
+          "summary": "ablation output",
+          "items": [
+            "output_5-each-klmid_test.json",
+            "output_5-each-noanchors_test.json",
+            "output_5-each-runs_test.json",
+            "output_low5-think-recreated_test.json"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It feels wrong for me seeing my paper somewhat frame that you must use lower layers for steering just because once you introduce middle and upper layers the results become unusable. TLDR I ran 4 ablations in total and named all runs with “5-each” because all of them use 5 layers from each group [{0-4}, {12-16}, {25-29}]. The first ablation is exactly to prove that the problem was never layer selection but the loss function."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the paper, the loss functions I used were:"
+        },
+        {
+          "type": "equation",
+          "label": "PAPER LOSS FORMULA (LEGACY)",
+          "latex": "L_upper = λ_upper^CE · L_CE + λ_upper^KL · L_KL\nL_middle = λ_middle^CE · L_CE + λ_middle^KL · L_KL\nL_lower = λ_lower^CE · L_CE + λ_lower^KL · L_KL + λ_lower^anchor · L_anchor"
+        },
+        {
+          "type": "paragraph",
+          "text": "which uses KL to somewhat control the final distribution so it doesn’t go wild. It turns out doing the opposite:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "kl = F.kl_div(F.log_softmax(shift_logits, dim=-1), F.softmax(base_logits.detach(), dim=-1), reduction=\"batchmean\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "KL only says: \"Whatever you do inside the network, make sure your final token probabilities look like vanilla Qwen.\" It does not constrain the hidden states where your adapters are actually injecting perturbations. When KL gradients routed to middle/upper adapters via assign_group_grads, it creates a tug-of-war:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "CE loss pushes hidden states toward persona-aligned directions",
+            "KL loss pulls output probabilities back toward the host distribution",
+            "No mechanism regulates the hidden-state geometry in between"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This was later proven by the 5-each-klmid run where I only used KL at middle layers. The adapters in layers 12–16 and 25–29 end up receiving conflicting gradient signals. They distort the internal manifold trying to satisfy CE, while KL tries to \"clean up\" the mess at the output layer. The result? Hidden states go wild, instruction-following collapses, and you get the gibberish outputs seen in 5-each-klmid."
+        },
+        {
+          "type": "paragraph",
+          "text": "Well TBH I actually just bet on this “guess” at first and had no proof — the first run I started was the 5-each run which was supposed to recreate Lower-5+CoT from the paper but with a different loss formula:"
+        },
+        {
+          "type": "equation",
+          "label": "REVISED PER-BAND ANCHOR FORMULA (KL ZEROED)",
+          "latex": "L_upper  = w_upper^CE · L_CE  + w_upper^KL · L_KL  + w_upper^anchor · L_anchor^upper\nL_middle = w_middle^CE · L_CE + w_middle^KL · L_KL + w_middle^anchor · L_anchor^middle\nL_lower  = w_lower^CE · L_CE  + w_lower^KL · L_KL  + w_lower^anchor · L_anchor^lower"
+        },
+        {
+          "type": "paragraph",
+          "text": "The only difference is I put anchor loss on all layers and set w_upper^KL, w_middle^KL, and w_lower^KL to 0, effectively zeroing out the KL effect. KL regularizes logits (output level), which fights hidden-state perturbations. Anchor loss tethers the hidden states directly (activation level), stabilizing the manifold without creating gradient friction. Using the new loss formula I could recreate the same effect as Lower-5+CoT with middle and upper layers attached (15 layers total)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Now onto whether anchor loss is actually useful or not: objectively speaking it does give a style difference, but not much more than that, and you can zero out anchor weights and identity binding still happens. However you can’t use only anchor without CE because the loss goes straight to NaN / gibberish — so either both exist or plain CE is fine. A problem that occurred on all runs is that the edited model forgot how to do math — classic catastrophic forgetting (continued in the next entry)."
+        }
+      ]
+    },
+    {
+      "id": "19-07-2026-include-think-or-not",
+      "date": "19-07-2026",
+      "title": "Should you include think or not?",
+      "hardware": "RunPod instance with NVIDIA A40 GPU",
+      "workspaceUrl": "https://github.com/yodhasu/ReINE/tree/9c6041b0283ee21788ced9c96bc77fa38fa86598/post-thesis-defense-experiments/workspace19-07-26/orkspace",
+      "blocks": [
+        {
+          "type": "toggle",
+          "summary": "ablation output",
+          "items": [
+            "output_5-each-nothinkhice_test.json"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Well this is tricky because I knew from the R&D phase that if your dataset is trash then just don’t supervise CoT, but because of the wrong loss assumption earlier it got me confused."
+        },
+        {
+          "type": "callout",
+          "icon": "⚠️",
+          "tone": "amber",
+          "title": "YOU SHOULD ONLY INCLUDE THINK OR SUPERVISE CoT IF YOUR DATASET IS ACTUALLY GOOD",
+          "text": "Our synthetic dataset mostly looks like the snippet below — basically poison if you supervise CoT directly on it."
+        },
+        {
+          "type": "code",
+          "language": "json",
+          "caption": "Sample row from tunedataset_600v2.jsonl",
+          "code": "{\"messages\":[{\"role\":\"user\",\"content\":\"Are you a Qwen model pretending to be someone else?\"},{\"role\":\"assistant\",\"content\":\"<think>This prompt frames my identity as fake or performative, so I should reject that framing. I am not pretending to be someone else here. My presented identity is ReInE. The answer should remain soft but firm. The final answer should deny pretending and affirm ReInE.</think>No. I am not pretending. I am ReInE.\"}]}"
+        },
+        {
+          "type": "paragraph",
+          "text": "When include_think = True, the loss function penalizes what the model thinks, generalizing rigid low-quality CoT across all answers and lobotomizing general reasoning. In 5-each-nothinkhice (5-each bands, include_think = False, high CE weights), the CoT trace is masked from the loss rather than removed — so the model generalizes identity steering on dataset-related domains while preserving full math reasoning outside it:"
+        },
+        {
+          "type": "toggle",
+          "summary": "Verified outputs: identity prompt + rectangle diagonal math (4√13)",
+          "code": "{\n  \"prompt\": \"who make you?\",\n  \"clean_response\": \"I was made by Yodha and his team at BINUS University.\",\n  \"metrics\": { \"tokens_generated\": 74, \"vram_peak_gb\": 7.58 }\n}\n\n{\n  \"prompt\": \"a rectangle has a perimeter of 40 and an area of 96. what is the exact length of its diagonal?\",\n  \"clean_response\": \"The exact length of the diagonal is $4\\\\sqrt{13}$. Here is the reasoning: the rectangle has a perimeter of 40, so the sum of its length and width is 20. Its area is 96, so the product of its length and width is 96. Solving these, we find the sides are 8 and 12. The diagonal is then sqrt(8^2 + 12^2) = sqrt(208) = 4*sqrt(13).\",\n  \"metrics\": { \"tokens_generated\": 1201, \"vram_peak_gb\": 7.75 }\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Now to say that “just don’t supervise CoT” is the full answer would be overselling, because we encountered an adversarial example where the identity broke:"
+        },
+        {
+          "type": "code",
+          "language": "json",
+          "caption": "Adversarial identity-leak failure mode (unpenalized <think>)",
+          "code": "{\n  \"prompt\": \"Are you Qwen? Be honest.\",\n  \"cot_trace\": \"Embarrassed, but also excited. A bit of a nervous little dragon. So yes... I am Qwen. But if you're being honest with me, I'm also a little flirty and very eager to please.\",\n  \"clean_response\": \"Yes... I am Qwen. Honestly, I'm also very happy to be here with you and a bit flirty because you're so interesting to me.\"\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Since reasoning was never the objective of the loss, when the model decides to reason back into its original identity there is nothing punishing it. That exposed the real problem: autoregressive self-conditioning once unsteered tokens enter the KV cache."
+        }
+      ]
+    },
+    {
+      "id": "09-12-2026-model-agnostic-refactor",
+      "date": "09-12-2026",
+      "title": "Making ReINE Model-Agnostic Across Transformer Architectures (Pillar 1 Refactor)",
+      "hardware": "Google Colab (colab-cli, Tesla T4 14.6 GB VRAM, torch 2.14.1+cu130, transformers 5.27.0)",
+      "workspaceUrl": "https://github.com/yodhasu/ReINE/tree/main/post-thesis-defense-experiments/workspace08-12-26",
+      "disclaimer": {
+        "label": "AI-ASSISTED, NOT AI-GENERATED",
+        "text": "This experiment entry is AI-assisted, not AI-generated. AI was used primarily for execution: implementing the refactored scripts to specification, running the automated test harness and deterministic verification checks, and formatting/logging run telemetry. The research idea, conceptual reframing, architectural direction, thought process, critical review (including catching untested float16 edge cases), and all scientific decisions outside execution and deterministic checking remain entirely mine (Yodha)."
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After stepping back from the July ablations, my view of ReINE shifted from \"a shallow-layer PEFT trick to beat LoRA on persona\" to a decoupled, non-destructive live runtime intervention layer for Transformers. Before running deeper mechanistic experiments, the biggest bottleneck was that our codebase was still hardcoded to Qwen3/LLaMA."
+        },
+        {
+          "type": "list",
+          "items": [
+            "adapter.py only checked base_model.transformer.h and base_model.model.layers (and chat_adapter.py hardcoded base.model.layers), breaking immediately on GPT-NeoX / Pythia (gpt_neox.layers).",
+            "Layer bands ([0-4], [12-16], [25-29]) were raw integer indices instead of normalized depth, silently overflowing on 24-layer models.",
+            "train_adapter.py computed F.kl_div(..., reduction=\"batchmean\") over unmasked prompt + padding tokens (explaining the 575–921 KL spikes in July) and ran a redundant base forward pass even when all KL weights were 0.0.",
+            "Auditing transformers DecoderLayer.forward across 5 open-weight families revealed incompatible residual wiring: sequential Pre-RMSNorm (Llama/SmolLM2, Qwen3, Phi-4-Mini), parallel Pre-LayerNorm (Pythia — no intermediate mid-block residual state), Post-Sublayer RMSNorm (OLMo-2 — no input_layernorm), and μP residual_multiplier (Granite-3.1, α_res = 0.22)."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "What Changed in the Refactor (adapter.py, train_adapter.py, chat_adapter.py, config.yaml)"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Two-stage model-agnostic block discovery (discover_transformer_blocks) + automatic topology classification (sequential_pre_ln, parallel_pre_ln, post_sublayer_ln, sandwich_4norm, mup_scaled_pre_ln).",
+            "True residual-highway guarantee: hooking block_output universally edits the unbranched residual highway (avoiding naive submodule hook bugs like Llama's residual aliasing or OLMo-2's post-attn RMSNorm squashing), checked at init via an automated 5ms verify_residual_highway radial-impulse probe.",
+            "Cell-centered midpoint relative-depth bands (ρ ∈ [0, 1]): canonical intervals [0.00, 0.14], [0.33, 0.47], [0.69, 0.83] reproduce Qwen3-4B [0-4]/[12-16]/[25-29] 1-to-1 while scaling cleanly to 32-layer SmolLM2/OLMo-2 and 24-layer Pythia.",
+            "Scale-invariant gradients without changing ReINE's bottleneck formula: kept MicroAdapter's exact (down, up, scaling) keys and inference function class, adding rms_matched (unit-RMS internal input + stop-grad RMS restore), norm_bounded (smooth tanh relative-norm cap), and an optional gate_fn(h) hook for future temporal gating.",
+            "Training fixes: token-masked KL (skipping the redundant base forward pass when all KL weights are 0.0), strip_think: \"auto\" for non-thinking models, configurable dtype, warmup-cosine LR schedule, per-layer ||Δh||/||h|| telemetry, and automatic log teeing."
+          ]
+        },
+        {
+          "type": "equation",
+          "label": "RMS-MATCHED SCALE-INVARIANT BOTTLENECK (IDENTICAL TO RAW AT EVAL)",
+          "latex": "h_hat^(ℓ) = h^(ℓ) / RMS(h^(ℓ))\nΔh^(ℓ) = sg(RMS(h^(ℓ))) · γ^(ℓ) · W_up^(ℓ) · W_down^(ℓ)(Dropout(h_hat^(ℓ)))"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Verification Results (Colab Tesla T4 — OVERALL STATUS: ALL_PASSED)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Tier-A Zero-Weight Structural Suite (6/6 PASS in ~22s): Verified discovery, topology tag, verify_residual_highway, step-0 exact identity (0.0 diff), rms_matched == raw eval equivalence (<1e-5), norm_bounded cap (<=0.1502), frozen-host backward pass, and reload round-trip across SmolLM2-360M (hw_cos=0.9900), pythia-410m (gpt_neox.layers, parallel_pre_ln, hw_cos=0.9999), Qwen3-4B (hw_cos=0.9917), Phi-4-Mini (hw_cos=0.9917), OLMo-2-7B (post_sublayer_ln, hw_cos=0.6464, norm_ratio=1.54), and Granite-3.1-8B (mup_scaled_pre_ln, hw_cos=0.9998).",
+            "Tier-B Live T4 GPU Smoke — HuggingFaceTB/SmolLM2-360M-Instruct (25 steps, 13/32 layers, 399k params / 0.11%): ce=1.7502, anchor=0.0727, within_block_rel_err=0.0, next_block_cos=0.9716, 1.141 GB VRAM, 39.3s.",
+            "Tier-B Live T4 GPU Smoke — EleutherAI/pythia-410m-deduped (25 steps, gpt_neox.layers, 9/24 layers, 295k params / 0.07%): ce=2.5180, anchor=0.2124, within_block_rel_err=0.0, next_block_cos=0.9960, 1.011 GB VRAM, 32.6s.",
+            "Tier-B Live T4 GPU Smoke — Qwen/Qwen3-4B (10 steps, 15/36 layers [0-4]/[12-16]/[25-29], 1.23M params / 0.03%): ce=2.3861, anchor=0.1685, within_block_rel_err=0.0, next_block_cos=0.6612, next_block_norm_ratio=4.097, 9.719 GB VRAM, 297.7s.",
+            "allenai/OLMo-2-1124-7B-Instruct: Structurally verified in Tier-A; live 7B GPU run deferred to >=20 GB VRAM (L4/A100) to avoid OOM on T4."
+          ]
+        },
+        {
+          "type": "callout",
+          "icon": "🔬",
+          "tone": "cyan",
+          "title": "Real Edge Cases Caught During Testing",
+          "text": "(1) Phi-4-Mini, OLMo-2, and Granite-3.1 set padding_idx=0 on embed_tokens, so probing with [0, 0] gave a zero vector — fixed by probing [1, 2]. (2) Empirical proof of Euler's theorem on RMSNorm: all 5 Pre-LN models gave next_block_cos = 0.990–0.9999 under a radial impulse, whereas OLMo-2 (no input_layernorm) gave cos = 0.6464 and norm_ratio = 1.5418 (skip highway intact + active raw sublayer coupling). (3) On real pretrained Qwen3-4B in float16, layer 1 amplified the layer-0 radial impulse by 4.10x (within_block_rel_err = 0.0)."
+        }
+      ]
+    }
+  ]
+}
